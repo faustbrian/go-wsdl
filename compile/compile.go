@@ -606,7 +606,7 @@ func (s *compileState) resolveDocument(ctx context.Context, identity string, dep
 		return fmt.Errorf("%w: graph depth exceeds %d", ErrLimitExceeded, s.compiler.limits.MaxDepth)
 	}
 	resource := s.resources[identity]
-	references := documentReferences(walk, resource.document)
+	references := documentReferences(walk, resource.document) //nolint:nilaway // identity comes from the compiled graph, which stores a resource for every identity it records.
 	for _, reference := range references {
 		if !walk.check() {
 			return walk.err
@@ -619,7 +619,7 @@ func (s *compileState) resolveDocument(ctx context.Context, identity string, dep
 		if reference.uri == "" {
 			return fmt.Errorf("%w: reference has no absolute URI", ErrResourceIdentity)
 		}
-		resource.dependencies = append(resource.dependencies, reference.uri)
+		resource.dependencies = append(resource.dependencies, reference.uri) //nolint:nilaway // identity comes from the compiled graph, which stores a resource for every identity it records.
 		// WSDL URI cycles/repeated imports reuse the invocation's known resource;
 		// edge budgets still count revisits. This is not interface-inheritance
 		// cycle handling, which is validated separately after component assembly.
@@ -812,9 +812,9 @@ func (s *compileState) buildSet(ctx context.Context) (compiled *Set, compilation
 
 		resource := s.resources[identity]
 		set.documents = append(set.documents, Document{
-			URI: identity, Namespace: namespace(resource.document),
+			URI: identity, Namespace: namespace(resource.document), //nolint:nilaway // identity comes from the compiled graph, which stores a resource for every identity it records.
 			Version:      resource.document.Version(),
-			Dependencies: append([]string(nil), resource.dependencies...),
+			Dependencies: append([]string(nil), resource.dependencies...), //nolint:nilaway // identity comes from the compiled graph, which stores a resource for every identity it records.
 		})
 		if definitions, ok := resource.document.Definitions11(); ok {
 			for _, message := range definitions.Messages {
@@ -1069,7 +1069,7 @@ func (s *compileState) buildSet(ctx context.Context) (compiled *Set, compilation
 			return nil, walk.err
 		}
 
-		if err := wsdl.Validate(s.resources[identity].document, s.compiler.validation).Err(); err != nil {
+		if err := wsdl.Validate(s.resources[identity].document, s.compiler.validation).Err(); err != nil { //nolint:nilaway // identity comes from the compiled graph, which stores a resource for every identity it records.
 			return nil, fmt.Errorf("wsdl compile: validate %s: %w", identity, err)
 		}
 	}
@@ -1339,7 +1339,7 @@ func compileOperation20(walk *compilationWalk,
 			return Operation{}
 		}
 
-		result.Inputs = append(result.Inputs, *compileMessage20(&message, defaultMessageLabel20("In", index)))
+		result.Inputs = append(result.Inputs, *compileMessage20(&message, defaultMessageLabel20("In", index))) //nolint:nilaway // compileMessage20 returns nil only for a nil reference, and &message is never nil.
 	}
 	for index, message := range interfaceMessages20(operation.Outputs, operation.Output) {
 		if !walk.check() {
@@ -1442,7 +1442,7 @@ func (s *compileState) compileSchemas(
 			return nil, walk.err
 		}
 
-		document := s.resources[identity].document
+		document := s.resources[identity].document //nolint:nilaway // identity comes from the compiled graph, which stores a resource for every identity it records.
 		var schemas []*xsd.Document
 		if definitions, ok := document.Definitions11(); ok && definitions.Types != nil {
 			schemas = definitions.Types.Schemas
@@ -1860,6 +1860,8 @@ func initialOperationMessage20(
 		if len(outputs) > 0 {
 			return &outputs[0]
 		}
+	case wsdl.MEPInOnly, wsdl.MEPRobustInOnly, wsdl.MEPInOut, wsdl.MEPInOptionalOut:
+		fallthrough
 	default:
 		if len(inputs) > 0 {
 			return &inputs[0]

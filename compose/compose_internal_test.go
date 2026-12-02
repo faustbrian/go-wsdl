@@ -24,6 +24,9 @@ func TestDeterministicSortHelpersUseEveryKey(t *testing.T) {
 	includes := uniqueIncludes20([]wsdl.Include20{
 		{Location: "z.wsdl"}, {Location: "a.wsdl"}, {Location: "m.wsdl"},
 	})
+	if len(includes) != 3 {
+		t.Fatalf("uniqueIncludes20() = %#v", includes)
+	}
 	if got := []string{includes[0].Location, includes[1].Location, includes[2].Location}; !reflect.DeepEqual(got, []string{"a.wsdl", "m.wsdl", "z.wsdl"}) {
 		t.Fatalf("uniqueIncludes20() locations = %v", got)
 	}
@@ -103,7 +106,7 @@ func TestCompositionHelpersUseCompleteDeterministicKeys(t *testing.T) {
 		{Namespace: "urn:a", Location: "z.wsdl"},
 		{Namespace: "urn:a", Location: "a.wsdl"},
 	})
-	if imports20[0].Namespace != "urn:a" || imports20[0].Location != "a.wsdl" ||
+	if len(imports20) != 3 || imports20[0].Namespace != "urn:a" || imports20[0].Location != "a.wsdl" ||
 		imports20[2].Namespace != "urn:z" {
 		t.Fatalf("uniqueImports20() = %#v", imports20)
 	}
@@ -112,7 +115,7 @@ func TestCompositionHelpersUseCompleteDeterministicKeys(t *testing.T) {
 		{Namespace: "urn:a", Location: "z.wsdl"},
 		{Namespace: "urn:a", Location: "a.wsdl"},
 	})
-	if imports11[0].Namespace != "urn:a" || imports11[0].Location != "a.wsdl" ||
+	if len(imports11) != 3 || imports11[0].Namespace != "urn:a" || imports11[0].Location != "a.wsdl" ||
 		imports11[2].Namespace != "urn:z" {
 		t.Fatalf("uniqueImports11() = %#v", imports11)
 	}

@@ -68,7 +68,7 @@ func Deny() Resolver { return denyResolver{} }
 type denyResolver struct{}
 
 func (denyResolver) Resolve(ctx context.Context, request Request) (Resource, error) {
-	if err := ctx.Err(); err != nil {
+	if err := ctx.Err(); err != nil { //nolint:nilaway // the Resolver contract guarantees Resolve receives a non-nil context.
 		return Resource{}, err
 	}
 	return Resource{}, errorprivacy.Wrap("wsdl resolve: access denied", fmt.Errorf("%w: %s", ErrAccessDenied, request.URI))
