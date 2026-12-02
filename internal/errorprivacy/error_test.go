@@ -11,7 +11,7 @@ func TestWrapPreservesCauseWithoutDefaultDisclosure(t *testing.T) {
 	}
 	cause := errors.New("ordinary detail")
 	err := Wrap("wsdl: ordinary failure", cause)
-	if err.Error() != "wsdl: ordinary failure" || !errors.Is(err, cause) || errors.Unwrap(err) != cause {
+	if err.Error() != "wsdl: ordinary failure" || !errors.Is(err, cause) || errors.Unwrap(err) != cause { //nolint:errorlint // the single cause must be exactly the unwrapped error
 		t.Fatal("safe category or inspectable cause changed")
 	}
 }

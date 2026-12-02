@@ -494,6 +494,8 @@ func decodeMessageContent20(
 	switch MessageContentModel(lexical) {
 	case MessageContentAny, MessageContentNone, MessageContentOther:
 		return QName{}, MessageContentModel(lexical), true, nil
+	case MessageContentElement:
+		// Other values need no handling here.
 	}
 	element, err := node.parseQName(lexical)
 	if err != nil {

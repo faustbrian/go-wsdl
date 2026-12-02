@@ -509,7 +509,7 @@ func TestIRISimpleTypeRulesCoverInlineAndBuiltInTypes(t *testing.T) {
 	if forbiddenIRIPrimitive(xsd.QName{Namespace: "urn:other", Local: "QName"}) {
 		t.Fatal("foreign QName type was treated as XML Schema QName")
 	}
-	if iriSimpleTypeForbidden(&compilationWalk{ctx: context.Background()}, xsd.SimpleType{Base: stringType}, &xsdcompile.Set{}, nil) {
+	if iriSimpleTypeForbidden(&compilationWalk{ctx: context.Background()}, xsd.SimpleType{Base: stringType}, &xsdcompile.Set{}, map[xsd.QName]struct{}{}) {
 		t.Fatal("xs:string-derived type was rejected")
 	}
 }
@@ -1086,7 +1086,7 @@ func TestStyleTypeHelpersCoverInlineMissingAndCycleBoundaries(t *testing.T) {
 	}
 	base := xsd.QName{Namespace: "urn:test", Local: "Base"}
 	definition := xsd.SimpleType{Base: base}
-	if iriSimpleTypeForbidden(&compilationWalk{ctx: context.Background()}, definition, nil, nil) {
+	if iriSimpleTypeForbidden(&compilationWalk{ctx: context.Background()}, definition, nil, map[xsd.QName]struct{}{}) {
 		t.Fatal("iriSimpleTypeForbidden(nil schemas) = true")
 	}
 	if iriSimpleTypeForbidden(&compilationWalk{ctx: context.Background()}, definition, &xsdcompile.Set{}, map[xsd.QName]struct{}{base: {}}) {

@@ -153,7 +153,7 @@ func parse(ctx context.Context, source []byte, options ParseOptions) (*Document,
 	}); err != nil {
 		if errors.Is(err, xmlwire.ErrPayloadTooLarge) ||
 			errors.Is(err, xmlwire.ErrNestingTooDeep) {
-			return nil, fmt.Errorf("%w: %v", ErrLimitExceeded, err)
+			return nil, fmt.Errorf("%w: %v", ErrLimitExceeded, err) //nolint:errorlint // ErrLimitExceeded is the classification; the XML decoder error is diagnostic text only
 		}
 		return nil, fmt.Errorf("wsdl: validate XML: %w", err)
 	}

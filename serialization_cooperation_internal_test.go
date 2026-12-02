@@ -70,7 +70,7 @@ func TestOwnedXMLSerializationStopsBeforeContinuingAfterEscape(t *testing.T) {
 				var output bytes.Buffer
 				err := writeXMLNode(&output, test.node, true)
 				if mode == "failure" {
-					if err != errInjectedWrite || errors.Is(err, context.Canceled) {
+					if err != errInjectedWrite || errors.Is(err, context.Canceled) { //nolint:errorlint // the exact writer error is the asserted contract
 						t.Fatalf("escaping error lost precedence: %v; want exact writer error", err)
 					}
 				} else if mode == "canceled" {

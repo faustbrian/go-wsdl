@@ -1138,6 +1138,8 @@ func initialMessage20(operation InterfaceOperation20) *InterfaceMessageReference
 		if len(outputs) > 0 {
 			return &outputs[0]
 		}
+	case MEPInOnly, MEPRobustInOnly, MEPInOut, MEPInOptionalOut:
+		fallthrough
 	default:
 		if len(inputs) > 0 {
 			return &inputs[0]

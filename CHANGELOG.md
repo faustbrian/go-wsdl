@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- List every message exchange pattern and message content model explicitly
+  in the validation and compilation switches for the Golib lint floor.
+  Validation and compilation results are unchanged.
+
 ## 3.0.2 - 2026-10-22
 
 ### Changed

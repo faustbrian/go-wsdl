@@ -76,7 +76,7 @@ func TestCompilerResolvesBoundedWSDL20Graph(t *testing.T) {
 		t.Fatalf("Bindings() = %#v, Services() = %#v", bindings, services)
 	}
 	interfaces[0].Operations[0].Name = "mutated"
-	if set.Interfaces()[0].Operations[0].Name != "Call" {
+	if fresh := set.Interfaces(); len(fresh) == 0 || fresh[0].Operations[0].Name != "Call" {
 		t.Fatal("Interfaces() exposed mutable set storage")
 	}
 
@@ -103,9 +103,11 @@ func TestCompilerResolvesBoundedWSDL20Graph(t *testing.T) {
 		}()
 	}
 	wait.Wait()
-	if set.Interfaces()[0].Operations[0].Name != "Call" ||
-		len(set.Bindings()[0].Operations) != 1 ||
-		len(set.Services()[0].Endpoints) != 1 {
+	finalInterfaces, finalBindings, finalServices := set.Interfaces(), set.Bindings(), set.Services()
+	if len(finalInterfaces) == 0 || len(finalBindings) == 0 || len(finalServices) == 0 ||
+		finalInterfaces[0].Operations[0].Name != "Call" ||
+		len(finalBindings[0].Operations) != 1 ||
+		len(finalServices[0].Endpoints) != 1 {
 		t.Fatal("concurrent callers mutated compiled set storage")
 	}
 }

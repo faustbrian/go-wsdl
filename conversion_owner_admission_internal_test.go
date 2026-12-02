@@ -148,7 +148,7 @@ func TestFinishConversionEstablishedErrorPrecedence(t *testing.T) {
 	err := terminal
 	cancel()
 	finishConversion(node, &got, &err)
-	if err != terminal || got != want {
+	if err != terminal || got != want { //nolint:errorlint // the exact terminal cause is the asserted contract
 		t.Fatalf("terminal result = %#v, %v; want unchanged value and exact terminal cause", got, err)
 	}
 	err = nil
