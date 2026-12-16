@@ -16,6 +16,13 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-stored-context",
+      "path": "compile/compile.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "749a5377eedc9b997ce11726624df57fe9a9d445f98bfa9c9f9cec0d72fd8802",
+      "count": 1
+    },
+    {
       "rule_id": "nil-flow",
       "path": "compile/compile.go",
       "message_key": "nil-field-access",
@@ -79,6 +86,20 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-background",
+      "path": "model.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "4ecd1e679bb6993967601f9357ffc7560cd405f37d086db1f8f62b18ec8b0c96",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-stored-context",
+      "path": "parse.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "66535a89bcbfb735901ec9e7f9bbde89a3aa5ede8ba8e7ada13a28ccd0f6b95e",
+      "count": 1
+    },
+    {
       "rule_id": "nil-flow",
       "path": "parse_strict_internal_test.go",
       "message_key": "nil-method-call",
@@ -98,6 +119,13 @@
       "message_key": "resource-not-closed",
       "source_fingerprint": "16fcd616428ee47953c2b996c99e70de7c89b11985866b5c6b82bc5c30d25a3f",
       "count": 2
+    },
+    {
+      "rule_id": "context/no-stored-context",
+      "path": "xmltree.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "a3a1dc1b847247fd19fb4f070123d7cca2f1d657dd8c07f47e53948063b28a3c",
+      "count": 1
     }
   ]
 }
