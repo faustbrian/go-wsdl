@@ -2,8 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-wsdl/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-wsdl/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-wsdl/actions/workflows/ci.yml)
-[![Mutation](https://img.shields.io/badge/mutation-selected_assurance-blue)](CONTRIBUTING.md#verification)
-[![Documentation](https://img.shields.io/badge/docs-structural_checks_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-wsdl/v3.svg)](https://pkg.go.dev/github.com/faustbrian/go-wsdl/v3)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-wsdl?sort=semver)](https://github.com/faustbrian/go-wsdl/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
@@ -92,14 +90,8 @@ Project resources include the [API reference](https://pkg.go.dev/github.com/faus
 [changelog](CHANGELOG.md), [license](LICENSE), [support](SUPPORT.md), and
 [private security reporting](SECURITY.md#reporting).
 
-`make check` runs the normal local gate; `make ci` runs the complete repository
-contract, including coverage, fuzzing, benchmarks, mutation, conformance, and
-interoperability.
-
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its
-[Protocols and descriptions family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
+`scripts/check.sh` runs the same checks as CI. See
+[CONTRIBUTING.md](CONTRIBUTING.md#verification) for details.
 
 ## Stability
 

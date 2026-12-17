@@ -26,7 +26,7 @@ ISO-8859-1, so compiling those external schemas is a `xsd` concern and is
 not claimed by the WSDL interoperability test.
 
 `woden/WodenProbe.java` is the repository-owned probe used by
-`make interoperability`. It enables validation in Apache Woden 1.0M10 and
+`scripts/check-woden.sh`. It enables validation in Apache Woden 1.0M10 and
 requires both W3C WSDL 2.0 fixtures to match the checked-in interface,
 operation, message-pattern, and style summary in `woden/expected.tsv`.
 Downloaded tool artifacts are pinned in `specification/tooling.tsv` and are

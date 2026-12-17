@@ -4,6 +4,14 @@
 
 ### Changed
 
+- Run CI with this repository's own `scripts/check.sh` and standard
+  tools pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy,
+  govulncheck, gosec, gitleaks and apidiff. The repository no longer
+  depends on go-library-tools; `.golib.yaml`, `modules.json`,
+  `packages.json`, the Makefiles, the cspell setup, the API text
+  baselines, the selected-assurance workflow, `verification/package.mk`,
+  the root-coverage diagnostic job and the `.verification` evidence are
+  removed.
 - List every message exchange pattern and message content model explicitly
   in the validation and compilation switches for the Golib lint floor.
   Validation and compilation results are unchanged.

@@ -25,7 +25,7 @@ manifest; checked-in copies differ only by a final newline. Tests parse,
 compile, deterministically serialize, and reparse every checked-in W3C fixture.
 
 Mainstream SoapUI, `dotnet-svcutil`, and Apache CXF WSDL-to-code tooling targets
-WSDL 1.1. For WSDL 2.0, `make interoperability` downloads the SHA-256-pinned
+WSDL 1.1. For WSDL 2.0, `scripts/check-woden.sh` downloads the SHA-256-pinned
 Apache Woden 1.0M10 Java implementation and its pinned dependencies, enables
 Woden validation, and compares its interface, operation, message-pattern, and
 style summaries with the toolkit's compiled graphs for both checked-in W3C
@@ -36,8 +36,9 @@ support.
 
 `specification/interoperability.tsv` records every corpus file's producer,
 license, immutable source revision, path, SHA-256 digest, byte count, and URL.
-`make provenance` verifies local bytes, while `VERIFY_REMOTE=1 make provenance`
-also verifies every upstream object. `specification/tooling.tsv` applies the
+`scripts/check-provenance.sh` verifies local bytes, while
+`VERIFY_REMOTE=1 scripts/check-provenance.sh` also verifies every upstream
+object. `specification/tooling.tsv` applies the
 same digest and size discipline to the downloaded Woden gate artifacts.
 
 Never add customer WSDLs containing credentials, internal hosts, or contractual

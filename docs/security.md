@@ -61,10 +61,7 @@ boundaries and conditional collaborator obligations; it is not release proof.
 
 ## Coverage and qualification
 
-The root module collects coverage evidence under the approved risk-based
-Golib assurance policy. All coverage-required packages remain instrumented,
-the complete module test command must succeed, and malformed or missing
-coverage profiles fail. A statement percentage does not certify adequacy:
+A statement percentage does not certify adequacy:
 public regression tests, caller coverage and independent review establish
 the affected contracts. Defensive cooperative-cancellation checkpoints are
 retained rather than removed merely to improve a coverage percentage.
